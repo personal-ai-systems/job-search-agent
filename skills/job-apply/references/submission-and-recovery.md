@@ -16,6 +16,8 @@ Success evidence may be a receipt ID, explicit confirmation page or actual emplo
 
 ## Tracker And Continuity
 
+Apply [output-tracker.md](output-tracker.md) for change logging, native row synchronization, saved sort order, stable identity lookup and readback/Chrome verification. Current row numbers are navigation hints, not record IDs.
+
 Use the existing log and native spreadsheet, never a new parallel tracker. Inventory headers and valid status options before writing; update the same role row/track and read it back. `Prepared`, `Applied`, `Already applied`, waiting/blocked and validation-only are different states. If finite dropdown options lack a precise state, use a valid existing option and explain details in Next Action instead of inventing invalid status text. Record sheet row and evidence pointer. Do not mark Applied because preparation is complete.
 
 Preserve changed local artifacts and verify current private Drive backup via configured mappings. Never change sharing to ease a review. Keep backup pending if it fails. Close confirmed-complete application/used-source tabs after receipts are saved, retaining unfinished forms, the tracker and requested review tabs. Never close unrelated user tabs.

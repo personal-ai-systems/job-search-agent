@@ -7,7 +7,7 @@ description: "Prepare and verify a job application from a vacancy or employer-po
 
 ## Mandatory Execution Contract
 
-Before filling or resuming an employer form, load THIS skill and [field-completion.md](references/field-completion.md), resolve the private candidate profile and current resume profile, and read the selected CV. Loading `resume-update` alone does not load this workflow. Repeat this recovery after context compaction, switching applications, or receiving a correction; an earlier read in another task is insufficient.
+Before filling or resuming an employer form, load THIS skill, [private-profile.md](references/private-profile.md) and [field-completion.md](references/field-completion.md). Resolve `career.application-profile` through the private host/Vault binding, read the current profile and selected CV. Loading `resume-update` alone does not load this workflow. Repeat this recovery after context compaction, switching applications, or receiving a correction; an earlier read in another task is insufficient.
 
 Every applicable field, including optional fields and empty work-experience, education, skills and website sections, needs a supported answer or an explicit user disposition. "No asterisk", "the PDF already contains it", "avoid duplication" and "the portal accepted Next" are not valid reasons to omit it. Do not infer a start date/notice period from cessation of employment. Search the scoped profile and evidence before claiming information is missing or asking again.
 
@@ -21,17 +21,17 @@ The active assistant executes this workflow. A vacancy URL is sufficient to star
 
 Run this before the first question, on every application, even when the form looks familiar. Skipping it is the most common way this skill fails in practice.
 
-1. Read `structured/projects/work/job-apply-profile.json` and extract every `knownFacts` entry into a working list: key, value, scope, recheck condition.
-2. Read `doNotGeneralize` as the list of facts explicitly NOT available for reuse.
-3. Resolve the current CV locator from `resumeProfile`.
-4. State the resolved list to the candidate in the current chat as short plain lines before filling anything: which facts come from the profile, which are role-scoped history that must be re-asked, and which are genuinely unknown.
+1. Resolve `career.application-profile` using the private binding described in [private-profile.md](references/private-profile.md). Read requested `knownFacts`, matching role/batch answers, conflicts and evidence locators. Record source, scope and recheck conditions; do not load unrelated PII.
+2. Apply `doNotGeneralize` and the explicit application IDs in saved answer sets. Previously answered is not automatically reusable for a different role; within the same confirmed scope, do not ask again.
+3. Resolve the current CV locator from `resumeProfile` / `career.resume-profile` and check exact application receipts before resuming.
+4. Briefly state what can be reused and any unresolved scope/conflict before filling. Avoid printing contact/health values unnecessarily. Do not repeat the full intake on an unchanged continuation.
 5. Only then ask questions, and only about what remains.
 
 Hard rules:
 
 - Never ask a question that a `knownFacts` entry already answers within its scope. Re-asking a settled fact wastes the candidate's time and is an execution defect, not diligence. Australian citizenship is a standing fact; it is not re-asked per employer.
 - A `recheck` condition means re-verify against the named evidence, not re-interrogate the candidate.
-- A fact listed in `doNotGeneralize` (salary history, notice period, office attendance, redundancy eligibility) must be asked with its exact scope for this role. Do not present it as unknown policy, and do not carry an old number forward.
+- A fact listed in `doNotGeneralize` (salary history, notice period, office attendance, redundancy eligibility) needs matching scoped evidence or a focused question for this role. Do not present it as unknown policy, and do not carry an old number forward.
 - If the profile contradicts the live form or a new candidate statement, say so plainly and let the candidate decide. Never silently pick one side.
 
 ## Four-Skill Chain
@@ -39,7 +39,7 @@ Hard rules:
 Getting from "nothing" to "applied" is four skills working together, not one. Each has a different authority and the boundary between them is the point:
 
 - `job-search-discovery` finds and ranks vacancies against the private interest model and work rights. It produces leads only; it never touches an employer form. Run it first, or on a schedule.
-- The private Vault profile (`job-apply-profile.json`, `job-search-interest.json`, `job-sources.json` plus `resume-update-profile.json`) holds standing facts, preferences and locators. It is the only place personal data lives; the portable skills stay free of it so they can be shared.
+- The private Vault profile (`job-apply-profile.json`, `job-search-interest.json`, `job-sources.json` plus `resume-update-profile.json`) holds standing facts, preferences and locators. Private profiles and application evidence hold personal data; the portable skills stay free of those values so they can be shared.
 - `resume-update` selects, and only when authorized edits, the native CV for this role.
 - This skill drives the employer portal field by field and gates submission.
 
@@ -103,9 +103,15 @@ Safe procedure, verified to hold ten work-experience rows:
 
 Record any observed loss on the application record so a later run does not repeat it.
 
+## Keep Outputs Current
+
+After a meaningful result or profile/workflow change, apply [output-tracker.md](references/output-tracker.md): update the existing native tracker by stable role/change ID, follow its saved newest-first order, read back and verify the actual output before claiming completion. A local save or tool success alone is not output verification.
+
 ## Review, Submit And Verify
 
 Read [submission-and-recovery.md](references/submission-and-recovery.md). Verify every page and attachment, check completeness and display the exact CV/letter/final answers in external Chrome. Explain gaps and leave reviewable work. Obtain the current exact-copy submission approval required by host/user guidance. Acceptance of a privacy notice is NOT approval to submit; a later content change invalidates earlier exact-copy approval. The user creating this skill does not approve any pending application.
+
+Persist newly confirmed facts/answers using [private-profile.md](references/private-profile.md), preserving their actual scope and original evidence. Never promote old privacy/terms/submission approval into standing consent.
 
 After specific approval, submit once, inspect actual success/receipt and check ambiguous outcomes before retrying. Update the existing log and native Job Search spreadsheet with the correct track and valid status; read back the changed row. Preserve evidence and current private backup. Close only completed application/used-source tabs after receipt is saved, retaining unfinished forms and tracker; retain review tabs when requested. Never call attempted, validation-only or prepared work Applied.
 
