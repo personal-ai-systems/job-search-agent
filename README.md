@@ -49,6 +49,9 @@ reads the user's private intent and the original posting before acting.
 
 ## Connect An Agent Host
 
+For ordered role searches, see the [morning workflow](docs/morning-workflow.md).
+It plans source coverage and reconciles observations with an existing tracker.
+
 1. Make a private copy of `examples/workspace/host.md`. Fill actual memory,
    candidate/CV profile, tracker, browser, backup and approval-policy bindings.
 2. Give the host access to these three skill folders and `AGENT.md`, and only

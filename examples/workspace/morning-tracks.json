@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "tracks": [
+    {
+      "id": "build",
+      "cv": "builder",
+      "titles": [
+        "AI Engineer"
+      ],
+      "search": {
+        "board": "https://example.com/jobs?topic=build",
+        "mail": "recent alerts"
+      }
+    },
+    {
+      "id": "manage",
+      "cv": "manager",
+      "titles": [
+        "Engineering Manager"
+      ],
+      "search": {
+        "board": "https://example.com/jobs?topic=manage",
+        "mail": "recent alerts"
+      }
+    },
+    {
+      "id": "design",
+      "cv": "designer",
+      "titles": [
+        "Solution Architect"
+      ],
+      "search": {
+        "board": "https://example.com/jobs?topic=design",
+        "mail": "recent alerts"
+      }
+    }
+  ]
+}
